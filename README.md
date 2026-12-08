@@ -29,7 +29,7 @@ whatever **Gamelist View Style** is set to.
 
 Video and screenshot are fitted inside the CRT window with their aspect ratio kept, so nothing is cut off. Spare room
 stays black. To fill the whole window instead (stretched, with the bezel hiding the edges), replace `<maxSize>` with `<size>`
-in the `md_image` and `md_video` blocks of `theme.xml`, and enlarge the box.
+in the `md_video` block of `theme.xml`, and enlarge the box. (The video element shows both the screenshot and the video.)
 
 Games without a screenshot show a **NO SIGNAL** screen (`art/nosignal.png`) in the CRT window. If the game has a
 video, it replaces the NO SIGNAL screen after the delay, the same way it replaces a screenshot.

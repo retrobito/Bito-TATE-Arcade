@@ -50,15 +50,14 @@
 		<rating name="md_rating"><visible>false</visible></rating>
 		<datetime name="md_releasedate, md_lastplayed"><visible>false</visible></datetime>
 
-		<!-- screenshot: fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
-		<image name="md_image">
-			<pos>0.5014 0.3745</pos>
-			<origin>0.5 0.5</origin>
-			<maxSize>0.6616 0.4266</maxSize>
-			<zIndex>30</zIndex>
-		</image>
+		<!-- No separate screenshot element. md_image would sit behind the video for as long as it plays and show around
+		     its edges whenever the video's shape differs from the screenshot's. The video element below shows the
+		     screenshot itself, then fades it out when the video starts. -->
+		<image name="md_image"><visible>false</visible></image>
 
-		<!-- after ${videoDelay} seconds the gameplay video replaces the screenshot, same box -->
+		<!-- screen in the CRT window: the screenshot first, then after ${videoDelay} seconds the gameplay video.
+		     Fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window
+		     (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
 		<video name="md_video">
 			<pos>0.5014 0.3745</pos>
 			<origin>0.5 0.5</origin>
@@ -67,9 +66,7 @@
 			<showSnapshotDelay>true</showSnapshotDelay>
 			<showSnapshotNoVideo>true</showSnapshotNoVideo>
 			<snapshotSource>image</snapshotSource>
-			<!-- NO SIGNAL screen for games without a screenshot. It belongs to the video element, so like the screenshot it
-			     fades out when the video starts. (Do not put it on md_image as <default>: that made the screenshot show
-			     around the edges of the playing video.) -->
+			<!-- NO SIGNAL screen for games without a screenshot. Like the screenshot, it fades out when the video starts. -->
 			<defaultSnapshot>./art/nosignal.png</defaultSnapshot>
 			<effect>none</effect>
 			<zIndex>31</zIndex>
