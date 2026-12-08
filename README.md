@@ -32,7 +32,7 @@ stays black. To fill the whole window instead (stretched, with the bezel hiding 
 in the `md_image` and `md_video` blocks of `theme.xml`, and enlarge the box.
 
 Games without a screenshot show a **NO SIGNAL** screen (`art/nosignal.png`) in the CRT window. If the game has a
-video, the video still plays after the delay.
+video, it replaces the NO SIGNAL screen after the delay, the same way it replaces a screenshot.
 
 The artwork has no place for the game logo (marquee) or the description, so they are not shown.
 
@@ -76,11 +76,14 @@ Batocera sizes fonts from the **shorter** screen side (1080 on a 1080 x 1920 scr
 - [x] Game list: one consistent layout for every arcade system
 - [x] NO SIGNAL screen for games without a screenshot
 - [x] System screen in the same frame, text only
-- [ ] Theme licence
+- [x] Theme licence
 
 First release supports 16:9 portrait screens only (1080 x 1920 and other 9:16 resolutions).
 
 ## Licence
 
-The font is licensed under the SIL Open Font License 1.1 (`fonts/OFL-Bitcount.txt`).
-The licence for the rest of the theme is still to be decided.
+The theme (`theme.xml` and everything in `art/`) is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt it with credit,
+not for commercial use, and adaptations must use the same licence. See `LICENSE`.
+
+The Bitcount font is not covered by that licence: it is under the SIL Open Font License 1.1 (`fonts/OFL-Bitcount.txt`).

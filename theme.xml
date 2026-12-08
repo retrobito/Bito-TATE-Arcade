@@ -50,13 +50,11 @@
 		<rating name="md_rating"><visible>false</visible></rating>
 		<datetime name="md_releasedate, md_lastplayed"><visible>false</visible></datetime>
 
-		<!-- screenshot (or art/nosignal.png when there is none): fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
+		<!-- screenshot: fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
 		<image name="md_image">
 			<pos>0.5014 0.3745</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.6616 0.4266</maxSize>
-			<!-- shown when a game has no screenshot. It is the same size as the box (715 x 819) -->
-			<default>./art/nosignal.png</default>
 			<zIndex>30</zIndex>
 		</image>
 
@@ -69,6 +67,10 @@
 			<showSnapshotDelay>true</showSnapshotDelay>
 			<showSnapshotNoVideo>true</showSnapshotNoVideo>
 			<snapshotSource>image</snapshotSource>
+			<!-- NO SIGNAL screen for games without a screenshot. It belongs to the video element, so like the screenshot it
+			     fades out when the video starts. (Do not put it on md_image as <default>: that made the screenshot show
+			     around the edges of the playing video.) -->
+			<defaultSnapshot>./art/nosignal.png</defaultSnapshot>
 			<effect>none</effect>
 			<zIndex>31</zIndex>
 		</video>
