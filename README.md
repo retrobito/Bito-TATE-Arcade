@@ -1,3 +1,5 @@
+**English** | [Español](README.es.md)
+
 # Bito-TATE-Arcade
 
 An EmulationStation theme for **Batocera**, made for arcade cabinets with a **vertical (portrait / TATE) screen**.
