@@ -2,16 +2,29 @@
 
 An EmulationStation theme for **Batocera**, made for arcade cabinets with a **vertical (portrait / TATE) screen**.
 
-Scope, on purpose:
+## Why?
 
-- **Portrait screens only.** It is not designed for landscape screens and will look wrong on them.
-- **Arcade systems only.** It is for vertical arcade games (Pac-Man, Galaga, Donkey Kong, Dig Dug, Frogger, Qix…).
-- **Desktop-size screens only.** No handheld or small-screen layouts.
+I built an arcade machine specifically to play old 80's arcade games that had:
+- Vertical screen
+- 4-way joystick (or 2-way, just no diagonals)
+- 2 buttons maximum
+
+Basically, games like Pac-Man, Donkey Kong, Dig Dug, Frogger, Qix, Galaga, Space Invaders, etc. I used a Raspberry Pi5 (yes, I know it's overkill, but it's what I had at the time), Sanwa joystick and buttons, and an old Dell LCD monitor I had lying around. I chose Batocera because it's great. It's awesome. Except for the ES theme. I searched and searched and tested a ton and couldn't find one that was built for vertical/TATE screen orientation. The few ones that did have that, I didn't like because they kept the list of games on the left and box art on the right. It just felt too skinny and didn't look good. So I decided to build it.
+
+NOTE: I used Claude Code for some bug fixes, testing, and some changes I couldn't figure out. If you don't like AI, no worries.
+
+## Scope (on purpose):
+
+- **Portrait screens only.** It is not designed for landscape screens and will look wrong on them. I think. I didn't even bother to test that.
+- **Arcade systems only.** It is meant for vertical arcade games only. I have them all in one system (FBNeo) and don't swap around systems. It's just start the machine, list of games with screenshot that turns into video, select game, play.
+- **Desktop-size screens only.** No handheld or small-screen layouts obviously. It's only tested on 9:16 for now. If there's interest I may add 3:4 and 10:16. Make a FR.
 - **Batocera first.** RetroBat, KNULLI and REG-Linux use Batocera's EmulationStation, so it may work there too (untested).
 
 Screen: 16:9 monitor turned to portrait, for example 1080 x 1920. Other screen shapes are not supported yet.
 
+
 > Work in progress. See the status notes below.
+
 
 ## Installation
 
@@ -23,7 +36,7 @@ in `batocera.conf`, depending on which way your monitor is turned).
 
 ## Game list
 
-Every game list uses one layout: a screenshot or gameplay video inside the CRT window, with the game list below it.
+Every game list uses one layout: a screenshot and/or gameplay video inside the CRT window, with the game list below it.
 The theme sets `defaultView="detailed"` and defines no other game list views, so Batocera always uses this layout,
 whatever **Gamelist View Style** is set to.
 
@@ -42,7 +55,7 @@ The system screen uses the same cabinet frame. The CRT window shows the selected
 FINAL BURN NEO) and its game count. The systems are listed in the lower panel, styled like the game list.
 No logo images are used: everything is text in the Bitcount font. Requires Batocera 39 or later.
 
-Most cabinets only have one or two systems (for example FBNeo plus Favorites), so this screen is kept simple.
+I assume most cabinets that would use this theme only have one or two systems (for example FBNeo plus Favorites), so this screen is kept simple.
 
 The frame stays still while you move through the list, as long as **UI Settings → List Transition** is on **Auto**
 (the default). On **Slide**, Batocera slides the whole frame each time the selection changes.
