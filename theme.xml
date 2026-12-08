@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Bito-TATE-Arcade  -  EmulationStation theme for Batocera, for arcade cabinets with a VERTICAL (portrait / TATE) screen.
+  Portrait screens only, arcade systems only, desktop-size screens only. Not designed for landscape screens or handhelds.
+  Reference layout: 1080 x 1920 (9:16). All positions are fractions of the screen (0..1), measured from the artwork.
+  Artwork: art/overlay.png (full-screen frame with a transparent CRT window) + art/selector.png.
+  Values you are most likely to tune are in <variables> below.
+-->
+<!-- defaultView="detailed": every game list uses the single "detailed" layout below, even for systems with no scraped
+     images (Batocera would otherwise drop to its unstyled "basic" view). The theme deliberately defines no basic, video,
+     grid or gamecarousel views, so Batocera never offers or switches to them. -->
+<theme defaultView="detailed">
+	<formatVersion>7</formatVersion>
+
+	<variables>
+		<colText>DCC1A5</colText>
+		<colGold>C48A2E</colGold>
+		<colSelectedText>BE8434</colSelectedText>
+		<colDark>171612</colDark>
+
+		<!-- seconds the screenshot is shown before the gameplay video starts -->
+		<videoDelay>3</videoDelay>
+
+		<!-- game list text: Bitcount Regular at the size of the artwork (53 px). Batocera sizes fonts from the SHORTER screen side (1080 on this portrait screen), so 53 / 1080 = 0.0494 -->
+		<listFontSize>0.0494</listFontSize>
+		<listLineSpacing>1.026</listLineSpacing>
+
+		<mainFont>./fonts/Bitcount-Regular.ttf</mainFont>
+	</variables>
+
+	<!-- ================= GAME LIST (the only game list view) ================= -->
+	<view name="detailed">
+
+		<image name="background">
+			<path>./art/bg.png</path>
+			<pos>0 0</pos>
+			<size>1 1</size>
+		</image>
+
+		<!-- hide everything this artwork has no place for -->
+		<image name="logo"><visible>false</visible></image>
+		<image name="md_marquee"><visible>false</visible></image>
+		<text name="logoText"><visible>false</visible></text>
+		<text name="md_lbl_rating, md_lbl_releasedate, md_lbl_developer, md_lbl_publisher, md_lbl_genre, md_lbl_players, md_lbl_lastplayed, md_lbl_playcount, md_lbl_gametime, md_developer, md_publisher, md_genre, md_players, md_playcount, md_gametime, md_name, md_description">
+			<visible>false</visible>
+		</text>
+		<rating name="md_rating"><visible>false</visible></rating>
+		<datetime name="md_releasedate, md_lastplayed"><visible>false</visible></datetime>
+
+		<!-- screenshot: fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
+		<image name="md_image">
+			<pos>0.5014 0.3745</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.6616 0.4266</maxSize>
+			<zIndex>30</zIndex>
+		</image>
+
+		<!-- after ${videoDelay} seconds the gameplay video replaces the screenshot, same box -->
+		<video name="md_video">
+			<pos>0.5014 0.3745</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.6616 0.4266</maxSize>
+			<delay>${videoDelay}</delay>
+			<showSnapshotDelay>true</showSnapshotDelay>
+			<showSnapshotNoVideo>true</showSnapshotNoVideo>
+			<snapshotSource>image</snapshotSource>
+			<effect>none</effect>
+			<zIndex>31</zIndex>
+		</video>
+
+		<!-- the artwork, drawn ON TOP of screenshot/video; its CRT window is transparent -->
+		<image name="e_art" extra="true">
+			<path>./art/overlay.png</path>
+			<pos>0 0</pos>
+			<size>1 1</size>
+			<zIndex>50</zIndex>
+		</image>
+
+		<!-- game list: 9 rows, centred, drawn above the artwork -->
+		<textlist name="gamelist">
+			<pos>0.1296 0.6890</pos>
+			<size>0.7407 0.2550</size>
+			<fontPath>${mainFont}</fontPath>
+			<fontSize>${listFontSize}</fontSize>
+			<lineSpacing>${listLineSpacing}</lineSpacing>
+			<alignment>center</alignment>
+			<primaryColor>${colText}</primaryColor>
+			<secondaryColor>${colText}</secondaryColor>
+			<selectedColor>${colSelectedText}</selectedColor>
+			<lines>9</lines>
+			<selectorImagePath>./art/selector.png</selectorImagePath>
+			<!-- white = no tint. Batocera's default selector colour is black, which turned the gold bar black -->
+			<selectorColor>FFFFFFFF</selectorColor>
+			<selectorHeight>0.0333</selectorHeight>
+			<selectorOffsetY>-0.0025</selectorOffsetY>
+			<zIndex>60</zIndex>
+		</textlist>
+
+		<helpsystem name="help">
+			<pos>0.5 0.985</pos>
+			<origin>0.5 0.5</origin>
+			<textColor>${colText}</textColor>
+			<iconColor>${colGold}</iconColor>
+			<fontPath>${mainFont}</fontPath>
+			<fontSize>0.018</fontSize>
+		</helpsystem>
+	</view>
+
+	<!-- ================= SYSTEM SCREEN (simple placeholder, portrait) ================= -->
+	<view name="system">
+		<image name="e_bg" extra="true">
+			<path>./art/bg.png</path>
+			<pos>0 0</pos>
+			<size>1 1</size>
+		</image>
+
+		<carousel name="systemcarousel">
+			<type>vertical</type>
+			<pos>0.1 0.2</pos>
+			<size>0.8 0.65</size>
+			<color>00000000</color>
+			<logoSize>0.8 0.1</logoSize>
+			<logoScale>1.2</logoScale>
+			<logoAlignment>center</logoAlignment>
+			<maxLogoCount>5</maxLogoCount>
+		</carousel>
+
+		<text name="logoText">
+			<fontPath>${mainFont}</fontPath>
+			<color>${colGold}</color>
+			<forceUppercase>true</forceUppercase>
+		</text>
+
+		<text name="systemInfo">
+			<pos>0.5 0.9</pos>
+			<origin>0.5 0.5</origin>
+			<size>0.8 0.04</size>
+			<fontPath>${mainFont}</fontPath>
+			<fontSize>0.022</fontSize>
+			<color>${colText}</color>
+			<alignment>center</alignment>
+		</text>
+
+		<helpsystem name="help">
+			<pos>0.5 0.975</pos>
+			<origin>0.5 0.5</origin>
+			<textColor>${colText}</textColor>
+			<iconColor>${colGold}</iconColor>
+			<fontPath>${mainFont}</fontPath>
+		</helpsystem>
+	</view>
+
+	<!-- ================= MENUS (colours only) ================= -->
+	<view name="menu">
+		<menuBackground name="menubg">
+			<color>171612F2</color>
+		</menuBackground>
+		<menuText name="menutext">
+			<fontPath>${mainFont}</fontPath>
+			<color>${colText}</color>
+			<selectorColor>${colGold}</selectorColor>
+			<selectedColor>${colDark}</selectedColor>
+		</menuText>
+		<menuText name="menutitle">
+			<fontPath>${mainFont}</fontPath>
+			<color>${colGold}</color>
+		</menuText>
+		<menuText name="menufooter">
+			<fontPath>${mainFont}</fontPath>
+			<color>${colText}</color>
+		</menuText>
+		<menuTextSmall name="menutextsmall">
+			<fontPath>${mainFont}</fontPath>
+			<color>${colText}</color>
+			<selectorColor>${colGold}</selectorColor>
+			<selectedColor>${colDark}</selectedColor>
+		</menuTextSmall>
+	</view>
+</theme>
