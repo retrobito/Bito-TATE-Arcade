@@ -27,17 +27,125 @@ NOTE: I used Claude Code for some bug fixes, testing, and some changes I couldn'
 
 Screen: 16:9 monitor turned to portrait, for example 1080 x 1920. Other screen shapes are not supported yet.
 
-
-> Work in progress. See the status notes below.
-
-
 ## Installation
 
-Copy (or `git clone`) this folder into `/userdata/themes/` so you get `/userdata/themes/Bito-TATE-Arcade/theme.xml`.
-Then choose it under **UI Settings → Theme Set**.
+Before you start: your screen must already be rotated to portrait in Batocera (for example `display.rotate=1` or
+`display.rotate=3` in `batocera.conf`, depending on which way your monitor is turned).
 
-Your screen must already be rotated to portrait in Batocera (for example `display.rotate=1` or `display.rotate=3`
-in `batocera.conf`, depending on which way your monitor is turned).
+1. **Download the theme** from the latest [GitHub Release](https://github.com/retrobito/Bito-TATE-Arcade/releases/latest)
+   or directly from [here](https://github.com/retrobito/Bito-TATE-Arcade/releases/latest/download/Bito-TATE-Arcade.zip).
+   Use `Bito-TATE-Arcade.zip`, not GitHub's "Source code" downloads: those extract to a folder with the wrong name.
+2. **Extract the ZIP file** on your computer.
+3. **Transfer the theme** to your Batocera machine and place it inside `/userdata/themes/`. Your directory structure
+   should look like this:
+
+   ```text
+   /userdata/themes/Bito-TATE-Arcade/theme.xml
+   ```
+
+   Some unzip tools (like Windows' *Extract All*) put it inside an extra folder, so you get
+   `Bito-TATE-Arcade/Bito-TATE-Arcade/theme.xml`. Copy the folder that has `theme.xml` directly inside it.
+4. **Restart Batocera**: **Main Menu → Quit → Restart System**.
+5. **Select the theme**: **Main Menu → User Interface Settings → Theme Set → Bito-TATE-Arcade**.
+
+### Transferring the theme
+
+You can use either Batocera's network share (Samba) or SSH/SFTP. Choose whichever method is more convenient for you.
+For SSH/SFTP, Batocera's default login is user `root`, password `linux`.
+
+#### Windows
+
+**Option 1: Network Share**
+
+1. Make sure your computer and Batocera are connected to the same network.
+2. Open File Explorer.
+3. Enter the following address in the address bar:
+
+   ```text
+   \\BATOCERA\share
+   ```
+
+   Alternatively, use your Batocera machine's IP address:
+
+   ```text
+   \\192.168.X.X\share
+   ```
+
+4. Open the `themes` folder.
+5. Copy your extracted theme folder into it.
+
+If Windows refuses to open the share (newer Windows 11 versions block guest access to network shares), use Option 2.
+
+**Option 2: SSH/SFTP**
+
+1. Download an SFTP client such as [WinSCP](https://winscp.net/).
+2. Connect to your Batocera machine using its IP address.
+3. Use protocol SFTP, port `22`, and your Batocera SSH credentials.
+4. Navigate to `/userdata/themes/`.
+5. Upload your extracted theme folder.
+
+#### macOS
+
+**Option 1: Network Share (the easiest in my opinion)**
+
+1. Open Finder.
+2. Press `Cmd + K` to open Connect to Server.
+3. Enter:
+
+   ```text
+   smb://BATOCERA/share
+   ```
+
+   Alternatively, replace `BATOCERA` with your machine's IP address:
+
+   ```text
+   smb://192.168.X.X/share
+   ```
+
+4. Open the `themes` folder.
+5. Copy your extracted theme folder into it.
+
+**Option 2: SSH/SFTP**
+
+1. Open Terminal and go to the folder that contains the extracted `Bito-TATE-Arcade` folder.
+2. Upload the theme using:
+
+   ```bash
+   scp -r Bito-TATE-Arcade root@batocera.local:/userdata/themes/
+   ```
+
+   If `batocera.local` isn't found, use your machine's IP address instead (for example `root@192.168.X.X`).
+
+#### Linux
+
+**Option 1: Network Share**
+
+1. Open your file manager.
+2. Connect to the following network location:
+
+   ```text
+   smb://BATOCERA/share
+   ```
+
+   Alternatively, use your Batocera machine's IP address:
+
+   ```text
+   smb://192.168.X.X/share
+   ```
+
+3. Open the `themes` folder.
+4. Copy your extracted theme folder into it.
+
+**Option 2: SSH/SFTP**
+
+1. Open a terminal and go to the folder that contains the extracted `Bito-TATE-Arcade` folder.
+2. Upload the theme using:
+
+   ```bash
+   scp -r Bito-TATE-Arcade root@batocera.local:/userdata/themes/
+   ```
+
+   If `batocera.local` isn't found, use your machine's IP address instead (for example `root@192.168.X.X`).
 
 ## Game list
 
@@ -64,30 +172,6 @@ I assume most cabinets that would use this theme only have one or two systems (f
 
 The frame stays still while you move through the list, as long as **UI Settings → List Transition** is on **Auto**
 (the default). On **Slide**, Batocera slides the whole frame each time the selection changes.
-
-## Tuning
-
-The `<variables>` block at the top of `theme.xml`:
-
-| Variable | What it does |
-|---|---|
-| `videoDelay` | Seconds the screenshot is shown before the gameplay video starts |
-| `listFontSize` | Game list font size |
-| `listLineSpacing` | Row height = tallest glyph x this value |
-| `systemNameFontSize` | Size of the system name in the CRT window on the system screen |
-| `colText`, `colGold`, `colSelectedText`, `colDark` | Colours |
-
-Batocera sizes fonts from the **shorter** screen side (1080 on a 1080 x 1920 screen): pixels = `fontSize` x 1080.
-
-## Files
-
-| File | Purpose |
-|---|---|
-| `art/overlay.png` | Full-screen frame, 1080 x 1920. The CRT window (x155–927, y276–1161) is transparent, so the screenshot/video shows through it. |
-| `art/selector.png` | 800 x 64 highlight bar with arrow. The text area is transparent. |
-| `art/bg.png` | Plain background behind everything |
-| `art/nosignal.png` | 715 x 819 "NO SIGNAL" screen shown in the CRT window when a game has no screenshot |
-| `fonts/Bitcount-Regular.ttf` | Static copy of Google Fonts "Bitcount" Regular, SIL Open Font License (see `fonts/OFL-Bitcount.txt`) |
 
 ## Status
 

@@ -27,26 +27,132 @@ NOTA: Usé Claude Code para corregir algunos bugs, para hacer pruebas y para alg
 
 Pantalla: monitor 16:9 girado en vertical, por ejemplo 1080 x 1920. Otras proporciones de pantalla todavía no están soportadas.
 
-
-> En desarrollo. Consulta las notas de estado más abajo.
-
-
 ## Instalación
 
-Copia (o haz `git clone` de) esta carpeta en `/userdata/themes/`, de modo que quede `/userdata/themes/Bito-TATE-Arcade/theme.xml`.
-Luego elígelo en **Configuración de la interfaz de usuario → Tema activo** (España: **Ajustes de interfaz de usuario → Tema activo**).
+Antes de empezar: tu pantalla ya tiene que estar girada en vertical en Batocera (por ejemplo `display.rotate=1` o
+`display.rotate=3` en `batocera.conf`, según hacia qué lado esté girado tu monitor).
 
-Tu pantalla ya tiene que estar girada en vertical en Batocera (por ejemplo `display.rotate=1` o `display.rotate=3`
-en `batocera.conf`, según hacia qué lado esté girado tu monitor).
+1. **Descarga el tema** desde el último [Release de GitHub](https://github.com/retrobito/Bito-TATE-Arcade/releases/latest)
+   o directamente desde [aquí](https://github.com/retrobito/Bito-TATE-Arcade/releases/latest/download/Bito-TATE-Arcade.zip).
+   Usa `Bito-TATE-Arcade.zip`, no las descargas de "Source code" de GitHub: esas se descomprimen en una carpeta con el nombre equivocado.
+2. **Descomprime el archivo ZIP** en tu computadora.
+3. **Copia el tema** a tu máquina Batocera, dentro de `/userdata/themes/`. La estructura de carpetas debe quedar así:
 
-Batocera tiene dos traducciones al español, una de México y otra de España, y algunos menús se llaman distinto en
-cada una. En este documento va primero el nombre en español de México y, entre paréntesis, el de España cuando es distinto.
+   ```text
+   /userdata/themes/Bito-TATE-Arcade/theme.xml
+   ```
+
+   Algunos programas para descomprimir (como *Extraer todo* de Windows) lo meten dentro de una carpeta extra, y queda
+   `Bito-TATE-Arcade/Bito-TATE-Arcade/theme.xml`. Copia la carpeta que tiene `theme.xml` directamente adentro.
+4. **Reinicia Batocera**: **Menú principal → Salir → Reiniciar el sistema**.
+5. **Elige el tema**: **Menú principal → Configuración de la interfaz de usuario → Tema activo → Bito-TATE-Arcade**
+   (O **Ajustes de interfaz de usuario → Tema activo**, depende de qué Español tengas).
+
+### Cómo copiar el tema
+
+Puedes usar la carpeta compartida de Batocera en la red (Samba) o SSH/SFTP. Usa el método que te sea más cómodo.
+Para SSH/SFTP, el usuario por defecto de Batocera es `root` y la contraseña `linux`.
+
+#### Windows
+
+**Opción 1: Carpeta compartida en la red**
+
+1. Asegúrate de que tu computadora y Batocera estén conectadas a la misma red.
+2. Abre el Explorador de archivos.
+3. Escribe esta dirección en la barra de direcciones:
+
+   ```text
+   \\BATOCERA\share
+   ```
+
+   O usa la dirección IP de tu máquina Batocera:
+
+   ```text
+   \\192.168.X.X\share
+   ```
+
+4. Abre la carpeta `themes`.
+5. Copia ahí la carpeta del tema que descomprimiste.
+
+Si Windows no te deja abrir la carpeta compartida (las versiones nuevas de Windows 11 bloquean el acceso de invitado a
+carpetas compartidas), usa la Opción 2.
+
+**Opción 2: SSH/SFTP**
+
+1. Descarga un cliente SFTP como [WinSCP](https://winscp.net/).
+2. Conéctate a tu máquina Batocera usando su dirección IP.
+3. Usa el protocolo SFTP, el puerto `22` y tus credenciales SSH de Batocera.
+4. Ve a `/userdata/themes/`.
+5. Sube la carpeta del tema que descomprimiste.
+
+#### macOS
+
+**Opción 1: Carpeta compartida en la red (la más fácil, en mi opinión)**
+
+1. Abre Finder.
+2. Presiona `Cmd + K` para abrir Conectarse al servidor.
+3. Escribe:
+
+   ```text
+   smb://BATOCERA/share
+   ```
+
+   O cambia `BATOCERA` por la dirección IP de tu máquina:
+
+   ```text
+   smb://192.168.X.X/share
+   ```
+
+4. Abre la carpeta `themes`.
+5. Copia ahí la carpeta del tema que descomprimiste.
+
+**Opción 2: SSH/SFTP**
+
+1. Abre Terminal y ve a la carpeta donde está la carpeta `Bito-TATE-Arcade` que descomprimiste.
+2. Sube el tema con:
+
+   ```bash
+   scp -r Bito-TATE-Arcade root@batocera.local:/userdata/themes/
+   ```
+
+   Si no encuentra `batocera.local`, usa la dirección IP de tu máquina (por ejemplo `root@192.168.X.X`).
+
+#### Linux
+
+**Opción 1: Carpeta compartida en la red**
+
+1. Abre tu administrador de archivos.
+2. Conéctate a esta ubicación de red:
+
+   ```text
+   smb://BATOCERA/share
+   ```
+
+   O usa la dirección IP de tu máquina Batocera:
+
+   ```text
+   smb://192.168.X.X/share
+   ```
+
+3. Abre la carpeta `themes`.
+4. Copia ahí la carpeta del tema que descomprimiste.
+
+**Opción 2: SSH/SFTP**
+
+1. Abre una terminal y ve a la carpeta donde está la carpeta `Bito-TATE-Arcade` que descomprimiste.
+2. Sube el tema con:
+
+   ```bash
+   scp -r Bito-TATE-Arcade root@batocera.local:/userdata/themes/
+   ```
+
+   Si no encuentra `batocera.local`, usa la dirección IP de tu máquina (por ejemplo `root@192.168.X.X`).
 
 ## Lista de juegos
 
 Todas las listas de juegos usan un mismo diseño: una captura y/o un video del juego dentro de la ventana del CRT, con la
 lista de juegos debajo. El tema define `defaultView="detailed"` y ninguna otra vista de lista, así que Batocera siempre usa
-este diseño, sin importar lo que diga **Estilo de vista de la lista de juegos** (España: **Estilo de visualización**).
+este diseño, sin importar lo que diga **Estilo de vista de la lista de juegos** (O **Estilo de visualización**).
 
 El video y la captura se ajustan dentro de la ventana del CRT manteniendo su proporción, así que no se corta nada. El espacio
 sobrante queda en negro. Para llenar toda la ventana (estirado, con el marco tapando los bordes), cambia `<maxSize>` por
@@ -59,7 +165,7 @@ El diseño no tiene lugar para el logo del juego (marquee) ni para la descripci�
 
 ## Pantalla de sistemas
 
-La pantalla de sistemas usa el mismo marco del mueble. La ventana del CRT muestra el nombre completo del sistema seleccionado
+La pantalla de sistemas usa el mismo marco del arcade. La ventana del CRT muestra el nombre completo del sistema seleccionado
 (por ejemplo FINAL BURN NEO) y su cantidad de juegos. Los sistemas aparecen en el panel inferior, con el mismo estilo que la
 lista de juegos. No se usan imágenes de logos: todo es texto con la fuente Bitcount. Requiere Batocera 39 o posterior.
 
@@ -67,33 +173,8 @@ Supongo que la mayoría de las máquinas que usarían este tema solo tienen uno 
 así que esta pantalla se mantiene simple.
 
 El marco se queda quieto mientras te mueves por la lista, siempre que **Configuración de la interfaz de usuario → Transición de lista**
-(España: **Ajustes de interfaz de usuario → Transición en las listas**) esté en **automático** (España: **auto**), que es el
-valor por defecto. Con **deslizamiento** (España: **deslizar**), Batocera desliza todo el marco cada vez que cambia la selección.
-
-## Ajustes
-
-El bloque `<variables>` al principio de `theme.xml`:
-
-| Variable | Qué hace |
-|---|---|
-| `videoDelay` | Segundos que se muestra la captura antes de que empiece el video del juego |
-| `listFontSize` | Tamaño de letra de la lista de juegos |
-| `listLineSpacing` | Alto de cada fila = glifo más alto x este valor |
-| `systemNameFontSize` | Tamaño del nombre del sistema en la ventana del CRT, en la pantalla de sistemas |
-| `colText`, `colGold`, `colSelectedText`, `colDark` | Colores |
-
-Batocera calcula el tamaño de las fuentes a partir del lado **más corto** de la pantalla (1080 en una pantalla de 1080 x 1920):
-píxeles = `fontSize` x 1080.
-
-## Archivos
-
-| Archivo | Para qué sirve |
-|---|---|
-| `art/overlay.png` | Marco a pantalla completa, 1080 x 1920. La ventana del CRT (x155–927, y276–1161) es transparente, así que la captura/el video se ve a través de ella. |
-| `art/selector.png` | Barra de selección de 800 x 64 con flecha. La zona del texto es transparente. |
-| `art/bg.png` | Fondo liso detrás de todo |
-| `art/nosignal.png` | Pantalla de "NO SIGNAL" de 715 x 819, que se muestra en la ventana del CRT cuando un juego no tiene captura |
-| `fonts/Bitcount-Regular.ttf` | Copia estática de la fuente "Bitcount" Regular de Google Fonts, con licencia SIL Open Font License (ver `fonts/OFL-Bitcount.txt`) |
+(O **Ajustes de interfaz de usuario → Transición en las listas**) esté en **automático** (O **auto**), que es el
+valor por defecto. Con **deslizamiento** (O **deslizar**), Batocera desliza todo el marco cada vez que cambia la selección.
 
 ## Estado
 
