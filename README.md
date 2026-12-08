@@ -13,6 +13,9 @@ Basically, games like Pac-Man, Donkey Kong, Dig Dug, Frogger, Qix, Galaga, Space
 
 NOTE: I used Claude Code for some bug fixes, testing, and some changes I couldn't figure out. If you don't like AI, no worries.
 
+## Screenshot
+<img width="1080" height="1920" alt="Bito-TATE-Arcade-screenshot" src="https://github.com/user-attachments/assets/3de509b0-4a0b-48d8-bda8-fb4de6a04a6a" />
+
 ## Scope (on purpose):
 
 - **Portrait screens only.** It is not designed for landscape screens and will look wrong on them. I think. I didn't even bother to test that.
