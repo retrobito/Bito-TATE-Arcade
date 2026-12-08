@@ -25,6 +25,9 @@
 		<listFontSize>0.0494</listFontSize>
 		<listLineSpacing>1.026</listLineSpacing>
 
+		<!-- system name in the CRT window on the system screen: 80 px (80 / 1080) -->
+		<systemNameFontSize>0.0741</systemNameFontSize>
+
 		<mainFont>./fonts/Bitcount-Regular.ttf</mainFont>
 	</variables>
 
@@ -47,11 +50,13 @@
 		<rating name="md_rating"><visible>false</visible></rating>
 		<datetime name="md_releasedate, md_lastplayed"><visible>false</visible></datetime>
 
-		<!-- screenshot: fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
+		<!-- screenshot (or art/nosignal.png when there is none): fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
 		<image name="md_image">
 			<pos>0.5014 0.3745</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.6616 0.4266</maxSize>
+			<!-- shown when a game has no screenshot. It is the same size as the box (715 x 819) -->
+			<default>./art/nosignal.png</default>
 			<zIndex>30</zIndex>
 		</image>
 
@@ -106,47 +111,80 @@
 		</helpsystem>
 	</view>
 
-	<!-- ================= SYSTEM SCREEN (simple placeholder, portrait) ================= -->
-	<view name="system">
+	<!-- ================= SYSTEM SCREEN ================= -->
+	<!-- Same cabinet frame as the game list. The CRT window shows the selected system's name and game count, and the
+	     systems are a text list in the lower panel, styled exactly like the game list (Batocera 39 and later).
+	     extraTransition="instant": the frame is drawn once per system, so with Batocera's default "slide" it would move
+	     every time the selection changes. "instant" keeps it still. (Applies while UI Settings > List Transition is on Auto.) -->
+	<view name="system" extraTransition="instant">
 		<image name="e_bg" extra="true">
 			<path>./art/bg.png</path>
 			<pos>0 0</pos>
 			<size>1 1</size>
+			<zIndex>0</zIndex>
 		</image>
 
-		<carousel name="systemcarousel">
-			<type>vertical</type>
-			<pos>0.1 0.2</pos>
-			<size>0.8 0.65</size>
-			<color>00000000</color>
-			<logoSize>0.8 0.1</logoSize>
-			<logoScale>1.2</logoScale>
-			<logoAlignment>center</logoAlignment>
-			<maxLogoCount>5</maxLogoCount>
-		</carousel>
-
-		<text name="logoText">
-			<fontPath>${mainFont}</fontPath>
-			<color>${colGold}</color>
-			<forceUppercase>true</forceUppercase>
-		</text>
-
-		<text name="systemInfo">
-			<pos>0.5 0.9</pos>
+		<!-- the selected system's full name, centred in the CRT window -->
+		<text name="e_systemName" extra="true">
+			<text>${system.fullName}</text>
+			<pos>0.5014 0.3500</pos>
 			<origin>0.5 0.5</origin>
-			<size>0.8 0.04</size>
+			<size>0.6616 0.1000</size>
 			<fontPath>${mainFont}</fontPath>
-			<fontSize>0.022</fontSize>
-			<color>${colText}</color>
+			<fontSize>${systemNameFontSize}</fontSize>
+			<color>${colGold}</color>
 			<alignment>center</alignment>
+			<forceUppercase>true</forceUppercase>
+			<zIndex>30</zIndex>
 		</text>
+
+		<image name="e_art" extra="true">
+			<path>./art/overlay.png</path>
+			<pos>0 0</pos>
+			<size>1 1</size>
+			<zIndex>50</zIndex>
+		</image>
+
+		<!-- game count for the selected system, under its name in the CRT window -->
+		<text name="systemInfo">
+			<pos>0.5014 0.4300</pos>
+			<origin>0.5 0.5</origin>
+			<size>0.6616 0.0500</size>
+			<fontPath>${mainFont}</fontPath>
+			<fontSize>0.0444</fontSize>
+			<color>${colText}</color>
+			<backgroundColor>00000000</backgroundColor>
+			<alignment>center</alignment>
+			<zIndex>55</zIndex>
+		</text>
+
+		<!-- the system list: same position, font and selector as the game list -->
+		<textlist name="textlist">
+			<pos>0.1296 0.6890</pos>
+			<size>0.7407 0.2550</size>
+			<fontPath>${mainFont}</fontPath>
+			<fontSize>${listFontSize}</fontSize>
+			<lineSpacing>${listLineSpacing}</lineSpacing>
+			<alignment>center</alignment>
+			<forceUppercase>true</forceUppercase>
+			<primaryColor>${colText}</primaryColor>
+			<secondaryColor>${colText}</secondaryColor>
+			<selectedColor>${colSelectedText}</selectedColor>
+			<lines>9</lines>
+			<selectorImagePath>./art/selector.png</selectorImagePath>
+			<selectorColor>FFFFFFFF</selectorColor>
+			<selectorHeight>0.0333</selectorHeight>
+			<selectorOffsetY>-0.0025</selectorOffsetY>
+			<zIndex>60</zIndex>
+		</textlist>
 
 		<helpsystem name="help">
-			<pos>0.5 0.975</pos>
+			<pos>0.5 0.985</pos>
 			<origin>0.5 0.5</origin>
 			<textColor>${colText}</textColor>
 			<iconColor>${colGold}</iconColor>
 			<fontPath>${mainFont}</fontPath>
+			<fontSize>0.018</fontSize>
 		</helpsystem>
 	</view>
 
