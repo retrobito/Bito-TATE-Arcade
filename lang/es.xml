@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spanish artwork: JUEGOS header and SIN SEÑAL screen. Paths are relative to theme.xml, where these variables are used. -->
+<theme>
+	<variables>
+		<artOverlay>./art/overlay-es.png</artOverlay>
+		<artNoSignal>./art/nosignal-es.png</artNoSignal>
+		<txtGames>JUEGOS</txtGames>
+	</variables>
+</theme>

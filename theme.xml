@@ -4,6 +4,8 @@
   Portrait screens only, arcade systems only, desktop-size screens only. Not designed for landscape screens or handhelds.
   Reference layout: 1080 x 1920 (9:16). All positions are fractions of the screen (0..1), measured from the artwork.
   Artwork: art/overlay.png (full-screen frame with a transparent CRT window) + art/selector.png.
+  Language: the frame title, the NO SIGNAL screen and the game count word come in English and Spanish (lang/*.xml), picked under
+  UI Settings > Theme Configuration > Language / Idioma.
   Values you are most likely to tune are in <variables> below.
 -->
 <!-- defaultView="detailed": every game list uses the single "detailed" layout below, even for systems with no scraped
@@ -29,7 +31,23 @@
 		<systemNameFontSize>0.0741</systemNameFontSize>
 
 		<mainFont>./fonts/Bitcount-Regular.ttf</mainFont>
+
+		<!-- language-dependent artwork; English defaults, replaced by the "language" option below -->
+		<artOverlay>./art/overlay.png</artOverlay>
+		<artNoSignal>./art/nosignal.png</artNoSignal>
+		<!-- word after the game count on the system screen -->
+		<txtGames>GAMES</txtGames>
 	</variables>
+
+	<!-- ================= LANGUAGE ================= -->
+	<!-- UI Settings > Theme Configuration > Language / Idioma. Each file only sets the artOverlay / artNoSignal / txtGames variables,
+	     so this must stay ABOVE the views that use them. "Auto" (the first, so the default) follows Batocera's
+	     system language: Spanish when it is set to any Spanish, English otherwise. -->
+	<subset name="language" displayName="Language / Idioma">
+		<include name="auto" displayName="Auto">./lang/auto.xml</include>
+		<include name="en" displayName="English">./lang/en.xml</include>
+		<include name="es" displayName="Español">./lang/es.xml</include>
+	</subset>
 
 	<!-- ================= GAME LIST (the only game list view) ================= -->
 	<view name="detailed">
@@ -57,7 +75,7 @@
 
 		<!-- screen in the CRT window: the screenshot first, then after ${videoDelay} seconds the gameplay video.
 		     Fitted (aspect ratio kept, nothing cut off) inside the largest rectangle that lies fully within the CRT window
-		     (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png). Spare room stays black. -->
+		     (715 x 819 px, centred in the window x155 y276 w773 h886 of art/overlay.png; overlay-es.png is identical there). Spare room stays black. -->
 		<video name="md_video">
 			<pos>0.5014 0.3745</pos>
 			<origin>0.5 0.5</origin>
@@ -67,14 +85,14 @@
 			<showSnapshotNoVideo>true</showSnapshotNoVideo>
 			<snapshotSource>image</snapshotSource>
 			<!-- NO SIGNAL screen for games without a screenshot. Like the screenshot, it fades out when the video starts. -->
-			<defaultSnapshot>./art/nosignal.png</defaultSnapshot>
+			<defaultSnapshot>${artNoSignal}</defaultSnapshot>
 			<effect>none</effect>
 			<zIndex>31</zIndex>
 		</video>
 
 		<!-- the artwork, drawn ON TOP of screenshot/video; its CRT window is transparent -->
 		<image name="e_art" extra="true">
-			<path>./art/overlay.png</path>
+			<path>${artOverlay}</path>
 			<pos>0 0</pos>
 			<size>1 1</size>
 			<zIndex>50</zIndex>
@@ -138,22 +156,33 @@
 		</text>
 
 		<image name="e_art" extra="true">
-			<path>./art/overlay.png</path>
+			<path>${artOverlay}</path>
 			<pos>0 0</pos>
 			<size>1 1</size>
 			<zIndex>50</zIndex>
 		</image>
 
-		<!-- game count for the selected system, under its name in the CRT window -->
+		<!-- Batocera's own game count ("48 GAMES") is written in Batocera's menu language, not the theme's, so it is
+		     hidden and replaced by e_gameCount below. -->
 		<text name="systemInfo">
+			<visible>false</visible>
+			<color>00000000</color>
+		</text>
+
+		<!-- game count for the selected system, under its name in the CRT window, in the theme's language.
+		     {system:total} is the number of games ("45 / 48" when some are hidden); ${txtGames} comes from lang/*.xml.
+		     emptyTextDefaults=false: otherwise Batocera would replace 0 with "None" in its own menu language. -->
+		<text name="e_gameCount" extra="true">
+			<text>{system:total} ${txtGames}</text>
+			<emptyTextDefaults>false</emptyTextDefaults>
 			<pos>0.5014 0.4300</pos>
 			<origin>0.5 0.5</origin>
 			<size>0.6616 0.0500</size>
 			<fontPath>${mainFont}</fontPath>
 			<fontSize>0.0444</fontSize>
 			<color>${colText}</color>
-			<backgroundColor>00000000</backgroundColor>
 			<alignment>center</alignment>
+			<forceUppercase>true</forceUppercase>
 			<zIndex>55</zIndex>
 		</text>
 

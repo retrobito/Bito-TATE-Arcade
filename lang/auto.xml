@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Auto: follow Batocera's system language (System Settings > Language). English unless a translation exists. -->
+<theme>
+	<include>./en.xml</include>
+	<include lang="es">./es.xml</include>
+</theme>
