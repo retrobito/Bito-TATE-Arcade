@@ -157,8 +157,8 @@ Video and screenshot are fitted inside the CRT window with their aspect ratio ke
 stays black. To fill the whole window instead (stretched, with the bezel hiding the edges), replace `<maxSize>` with `<size>`
 in the `md_video` block of `theme.xml`, and enlarge the box. (The video element shows both the screenshot and the video.)
 
-Games without a screenshot show a **NO SIGNAL** screen (`art/nosignal.png`) in the CRT window. If the game has a
-video, it replaces the NO SIGNAL screen after the delay, the same way it replaces a screenshot.
+Games without a screenshot show a **NO SIGNAL** screen (`art/nosignal.png`, or **SIN SEÑAL** in Spanish) in the CRT
+window. If the game has a video, it replaces the NO SIGNAL screen after the delay, the same way it replaces a screenshot.
 
 The artwork has no place for the game logo (marquee) or the description, so they are not shown.
 
@@ -173,18 +173,31 @@ I assume most cabinets that would use this theme only have one or two systems (f
 The frame stays still while you move through the list, as long as **UI Settings → List Transition** is on **Auto**
 (the default). On **Slide**, Batocera slides the whole frame each time the selection changes.
 
+## Language
+
+The theme comes in English and Spanish. In Spanish the frame title says **JUEGOS** instead of **GAME LIST**, and games
+without a screenshot show **SIN SEÑAL** instead of **NO SIGNAL**. The game count on the system screen says, for
+example, **48 JUEGOS** instead of **48 GAMES**, even if Batocera's own menus are in another language.
+
+To choose: **Main Menu → User Interface Settings → Theme Configuration → Language / Idioma**.
+
+- **Auto** (the default) follows Batocera's language (**Main Menu → System Settings → Language**): Spanish if it is
+  set to any Spanish, English otherwise.
+- **English** or **Español** always use that language, whatever Batocera's language is.
+
 ## Status
 
 - [x] Game list: one consistent layout for every arcade system
 - [x] NO SIGNAL screen for games without a screenshot
 - [x] System screen in the same frame, text only
 - [x] Theme licence
+- [x] English and Spanish artwork
 
 First release supports 16:9 portrait screens only (1080 x 1920 and other 9:16 resolutions).
 
 ## Licence
 
-The theme (`theme.xml` and everything in `art/`) is licensed under
+The theme (`theme.xml` and everything in `art/` and `lang/`) is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt it with credit,
 not for commercial use, and adaptations must use the same licence. See `LICENSE`.
 

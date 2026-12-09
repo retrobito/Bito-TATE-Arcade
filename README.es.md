@@ -158,8 +158,9 @@ El video y la captura se ajustan dentro de la ventana del CRT manteniendo su pro
 sobrante queda en negro. Para llenar toda la ventana (estirado, con el marco tapando los bordes), cambia `<maxSize>` por
 `<size>` en el bloque `md_video` de `theme.xml` y agranda el recuadro. (El elemento de video muestra tanto la captura como el video.)
 
-Los juegos sin captura muestran una pantalla de **NO SIGNAL** (`art/nosignal.png`) en la ventana del CRT. Si el juego tiene
-video, este reemplaza la pantalla de NO SIGNAL después de la espera, igual que reemplaza una captura.
+Los juegos sin captura muestran una pantalla de **SIN SEÑAL** (`art/nosignal-es.png`, o **NO SIGNAL** en inglés) en la
+ventana del CRT. Si el juego tiene video, este reemplaza la pantalla de SIN SEÑAL después de la espera, igual que reemplaza
+una captura.
 
 El diseño no tiene lugar para el logo del juego (marquee) ni para la descripción, así que no se muestran.
 
@@ -176,18 +177,32 @@ El marco se queda quieto mientras te mueves por la lista, siempre que **Configur
 (O **Ajustes de interfaz de usuario → Transición en las listas**) esté en **automático** (O **auto**), que es el
 valor por defecto. Con **deslizamiento** (O **deslizar**), Batocera desliza todo el marco cada vez que cambia la selección.
 
+## Idioma
+
+El tema viene en inglés y en español. En español el título del marco dice **JUEGOS** en lugar de **GAME LIST**, y los
+juegos sin captura muestran **SIN SEÑAL** en lugar de **NO SIGNAL**. La cantidad de juegos en la pantalla de sistemas dice,
+por ejemplo, **48 JUEGOS** en lugar de **48 GAMES**, aunque los menús de Batocera estén en otro idioma.
+
+Para elegirlo: **Menú principal → Configuración de la interfaz de usuario → Configuración del tema → Language / Idioma**
+(O **Ajustes de interfaz de usuario → Configuración del tema**).
+
+- **Auto** (el valor por defecto) sigue el idioma de Batocera (**Menú principal → Configuración del sistema → Idioma**,
+  O **Ajustes de sistema → Idioma**): español si está en cualquier español, inglés si no.
+- **English** o **Español** usan siempre ese idioma, sin importar el idioma de Batocera.
+
 ## Estado
 
 - [x] Lista de juegos: un mismo diseño para todos los sistemas arcade
-- [x] Pantalla de NO SIGNAL para juegos sin captura
+- [x] Pantalla de SIN SEÑAL para juegos sin captura
 - [x] Pantalla de sistemas con el mismo marco, solo texto
 - [x] Licencia del tema
+- [x] Arte en inglés y en español
 
 La primera versión solo soporta pantallas 16:9 en vertical (1080 x 1920 y otras resoluciones 9:16).
 
 ## Licencia
 
-El tema (`theme.xml` y todo lo que hay en `art/`) tiene licencia
+El tema (`theme.xml` y todo lo que hay en `art/` y `lang/`) tiene licencia
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es): puedes compartirlo y adaptarlo dando crédito,
 sin fines comerciales, y las adaptaciones deben usar la misma licencia. Ver `LICENSE`.
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- English artwork. Paths are relative to theme.xml, where these variables are used. -->
+<theme>
+	<variables>
+		<artOverlay>./art/overlay.png</artOverlay>
+		<artNoSignal>./art/nosignal.png</artNoSignal>
+		<txtGames>GAMES</txtGames>
+	</variables>
+</theme>
