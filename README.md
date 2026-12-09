@@ -13,10 +13,20 @@ I built an arcade machine specifically to play old 80's arcade games that had:
 
 Basically, games like Pac-Man, Donkey Kong, Dig Dug, Frogger, Qix, Galaga, Space Invaders, etc. I used a Raspberry Pi5 (yes, I know it's overkill, but it's what I had at the time), Sanwa joystick and buttons, and an old Dell LCD monitor I had lying around. I chose Batocera because it's great. It's awesome. Except for the ES theme. I searched and searched and tested a ton and couldn't find one that was built for vertical/TATE screen orientation. The few ones that did have that, I didn't like because they kept the list of games on the left and box art on the right. It just felt too skinny and didn't look good. So I decided to build it.
 
-NOTE: I used Claude Code for some bug fixes, testing, and some changes I couldn't figure out. If you don't like AI, no worries.
+NOTE: I used Claude Code for some bug fixes, testing, and some changes I couldn't figure out. Full disclosure in case you don't like AI.
 
-## Screenshot
-<img width="1080" height="1920" alt="Bito-TATE-Arcade-screenshot" src="https://github.com/user-attachments/assets/3de509b0-4a0b-48d8-bda8-fb4de6a04a6a" />
+## Screenshots
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/3de509b0-4a0b-48d8-bda8-fb4de6a04a6a" width="200" alt="Screenshot 1"></td>
+    <td><img src="https://github.com/user-attachments/assets/bb360039-be04-4a5c-b84d-664c280c11c7" width="200" alt="Bito-TATE-Arcade-EN-Main"></td>
+    <td><img src="https://github.com/user-attachments/assets/9fe3d434-67b7-4e2c-b4af-d4bbd796479c" width="200" alt="Screenshot 2"></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/b64e8d7c-f789-4d66-9bb7-c6174dc2acac" width="200" alt="Bito-TATE-Arcade-EN-System"></td>
+    <td><img src="https://github.com/user-attachments/assets/17820a64-b40f-418e-8ff0-2bca8c8f797b" width="200" alt="Bito-TATE-Arcade-EN-NoSignal"></td>
+  </tr>
+</table>
 
 ## Scope (on purpose):
 
