@@ -15,8 +15,18 @@ Básicamente, juegos como Pac-Man, Donkey Kong, Dig Dug, Frogger, Qix, Galaga, S
 
 NOTA: Usé Claude Code para corregir algunos bugs, para hacer pruebas y para algunos cambios que que me estaba tardando mucho en hacer. Si no te gusta la IA, no hay problema.
 
-## Captura de pantalla
-<img width="1080" height="1920" alt="Bito-TATE-Arcade-screenshot" src="https://github.com/user-attachments/assets/3de509b0-4a0b-48d8-bda8-fb4de6a04a6a" />
+## Capturas de pantalla
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/3de509b0-4a0b-48d8-bda8-fb4de6a04a6a" width="200" alt="Screenshot 1"></td>
+    <td><img src="https://github.com/user-attachments/assets/bb360039-be04-4a5c-b84d-664c280c11c7" width="200" alt="Bito-TATE-Arcade-EN-Main"></td>
+    <td><img src="https://github.com/user-attachments/assets/9fe3d434-67b7-4e2c-b4af-d4bbd796479c" width="200" alt="Screenshot 2"></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/b64e8d7c-f789-4d66-9bb7-c6174dc2acac" width="200" alt="Bito-TATE-Arcade-EN-System"></td>
+    <td><img src="https://github.com/user-attachments/assets/17820a64-b40f-418e-8ff0-2bca8c8f797b" width="200" alt="Bito-TATE-Arcade-EN-NoSignal"></td>
+  </tr>
+</table>
 
 ## Alcance (a propósito):
 
